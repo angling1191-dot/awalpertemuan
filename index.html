@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kenapa Aku Sangat Mengagumimu ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#050509;
+    color:#fff;
+    font-family:'Poppins',sans-serif;
+    overflow:hidden;
+}
+
+/* ================= BACKGROUND ================= */
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(255,80,150,.13), transparent 30%),
+        radial-gradient(circle at 80% 70%, rgba(120,70,255,.12), transparent 30%),
+        radial-gradient(circle at 50% 50%, rgba(255,255,255,.03), transparent 40%);
+    pointer-events:none;
+    z-index:-3;
+}
+
+#stars{
+    position:fixed;
+    inset:0;
+    z-index:-2;
+}
+
+/* ================= MUSIC BUTTON ================= */
+
+.music{
+    position:fixed;
+    top:22px;
+    right:22px;
+    width:46px;
+    height:46px;
+    border:1px solid rgba(255,255,255,.2);
+    border-radius:50%;
+    background:rgba(255,255,255,.06);
+    backdrop-filter:blur(10px);
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+    z-index:100;
+    transition:.3s;
+}
+
+.music:hover{
+    transform:scale(1.08);
+    background:rgba(255,80,150,.15);
+}
+
+/* ================= PROGRESS ================= */
+
+.progress{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:2px;
+    background:rgba(255,255,255,.08);
+    z-index:100;
+}
+
+.progress span{
+    display:block;
+    height:100%;
+    width:10%;
+    background:linear-gradient(90deg,#ff4f9a,#b77cff);
+    box-shadow:0 0 15px #ff4f9a;
+    transition:.8s ease;
+}
+
+/* ================= MAIN ================= */
+
+.container{
+    position:relative;
+    width:100%;
+    height:100vh;
+}
+
+.scene{
+    position:absolute;
+    inset:0;
+    padding:80px 25px 70px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    opacity:0;
+    visibility:hidden;
+    transform:scale(1.04) translateY(20px);
+    transition:
+        opacity .9s ease,
+        transform 1s ease,
+        visibility .9s;
+}
+
+.scene.active{
+    opacity:1;
+    visibility:visible;
+    transform:scale(1) translateY(0);
+}
+
+.content{
+    width:min(720px,100%);
+}
+
+.small{
+    font-size:11px;
+    letter-spacing:5px;
+    text-transform:uppercase;
+    color:#ff7db5;
+    margin-bottom:20px;
+}
+
+h1{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(48px,10vw,90px);
+    line-height:.95;
+    font-weight:600;
+    margin-bottom:28px;
+    background:linear-gradient(135deg,#fff,#ffd5e7,#bda6ff);
+    -webkit-background-clip:text;
+    color:transparent;
+    text-shadow:0 0 40px rgba(255,100,170,.12);
+}
+
+h2{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(38px,7vw,65px);
+    line-height:1;
+    margin-bottom:28px;
+    font-weight:600;
+}
+
+p{
+    font-size:clamp(15px,3.8vw,19px);
+    line-height:2;
+    color:rgba(255,255,255,.78);
+    font-weight:300;
+}
+
+.highlight{
+    color:#fff;
+    font-weight:500;
+}
+
+.quote{
+    margin:30px auto;
+    padding:25px 20px;
+    border-left:2px solid #ff6fae;
+    background:linear-gradient(
+        90deg,
+        rgba(255,90,160,.08),
+        transparent
+    );
+    text-align:left;
+    color:#fff;
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(22px,5vw,31px);
+    line-height:1.5;
+}
+
+/* ================= BUTTON ================= */
+
+.next{
+    margin-top:35px;
+    padding:14px 27px;
+    border:1px solid rgba(255,255,255,.2);
+    border-radius:50px;
+    color:#fff;
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(12px);
+    cursor:pointer;
+    transition:.35s;
+    font-family:'Poppins',sans-serif;
+}
+
+.next:hover{
+    background:rgba(255,75,150,.16);
+    border-color:#ff72ad;
+    box-shadow:0 0 25px rgba(255,75,150,.18);
+    transform:translateY(-3px);
+}
+
+/* ================= OPENING ================= */
+
+.opening-heart{
+    width:110px;
+    height:110px;
+    margin:0 auto 35px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:radial-gradient(
+        circle,
+        rgba(255,90,160,.3),
+        rgba(255,90,160,.02) 65%
+    );
+    box-shadow:
+        0 0 50px rgba(255,80,150,.18),
+        inset 0 0 30px rgba(255,255,255,.04);
+    animation:pulse 2s infinite;
+}
+
+.opening-heart span{
+    font-size:42px;
+}
+
+@keyframes pulse{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.08)}
+}
+
+/* ================= CARDS ================= */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    margin-top:30px;
+}
+
+.card{
+    min-height:150px;
+    padding:20px 14px;
+    border:1px solid rgba(255,255,255,.1);
+    background:rgba(255,255,255,.035);
+    border-radius:18px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    transition:.4s;
+}
+
+.card:hover{
+    transform:translateY(-7px);
+    border-color:rgba(255,110,170,.4);
+    background:rgba(255,90,160,.07);
+}
+
+.card .icon{
+    font-size:27px;
+    margin-bottom:12px;
+}
+
+.card strong{
+    font-size:14px;
+    margin-bottom:8px;
+}
+
+.card small{
+    color:rgba(255,255,255,.55);
+    line-height:1.6;
+}
+
+/* ================= PHOTO FRAME ================= */
+
+.photo{
+    width:min(280px,70vw);
+    height:min(350px,78vw);
+    margin:0 auto 30px;
+    padding:8px;
+    border:1px solid rgba(255,255,255,.18);
+    background:rgba(255,255,255,.04);
+    box-shadow:0 20px 60px rgba(0,0,0,.5);
+    transform:rotate(-2deg);
+}
+
+.photo div{
+    width:100%;
+    height:100%;
+    background:
+        linear-gradient(135deg,
+        rgba(255,80,150,.15),
+        rgba(110,70,255,.12)),
+        url('foto-kamu.jpg') center/cover;
+}
+
+/* ================= LIST ================= */
+
+.reasons{
+    margin-top:25px;
+    display:flex;
+    flex-direction:column;
+    gap:11px;
+    text-align:left;
+}
+
+.reason{
+    padding:16px 18px;
+    border-radius:14px;
+    background:rgba(255,255,255,.035);
+    border:1px solid rgba(255,255,255,.08);
+    color:rgba(255,255,255,.78);
+    transition:.3s;
+}
+
+.reason:hover{
+    transform:translateX(8px);
+    border-color:rgba(255,110,170,.35);
+}
+
+.reason span{
+    color:#ff78b0;
+    margin-right:8px;
+}
+
+/* ================= FINAL ================= */
+
+.final h1{
+    font-size:clamp(50px,11vw,100px);
+}
+
+.final p{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(21px,5vw,30px);
+    color:rgba(255,255,255,.88);
+}
+
+.signature{
+    margin-top:35px;
+    font-family:'Cormorant Garamond',serif;
+    font-size:30px;
+    color:#ff91bf;
+}
+
+/* ================= NAVIGATION ================= */
+
+.navigation{
+    position:fixed;
+    bottom:20px;
+    left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    gap:6px;
+    z-index:100;
+}
+
+.dot{
+    width:5px;
+    height:5px;
+    border-radius:50%;
+    background:rgba(255,255,255,.2);
+    transition:.4s;
+}
+
+.dot.active{
+    width:25px;
+    border-radius:10px;
+    background:#ff6fab;
+    box-shadow:0 0 12px #ff6fab;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:600px){
+
+    .scene{
+        padding:70px 22px 60px;
+    }
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    .card{
+        min-height:auto;
+        padding:16px;
+    }
+
+    p{
+        line-height:1.8;
+    }
+
+    .quote{
+        font-size:22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="progress">
+    <span id="progress"></span>
+</div>
+
+<button class="music" id="musicBtn">♫</button>
+
+<audio id="music" loop>
+    <source src="musik.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+<!-- ================= 01 ================= -->
+
+<section class="scene active">
+    <div class="content">
+
+        <div class="opening-heart">
+            <span>❤️</span>
+        </div>
+
+        <div class="small">Sebuah cerita kecil dariku</div>
+
+        <h1>Kenapa Aku<br>Sangat Mengagumimu</h1>
+
+        <p>
+            Sebenarnya aku nggak tahu harus mulai dari mana.
+            Karena semakin aku memikirkan tentang kamu,
+            semakin banyak hal yang ingin aku ceritakan.
+        </p>
+
+        <button class="next">Aku mau cerita →</button>
+
+    </div>
+</section>
+
+
+<!-- ================= 02 ================= -->
+
+<section class="scene">
+    <div class="content">
+
+        <div class="small">Tentang kamu</div>
+
+        <h2>Karena kamu adalah kamu.</h2>
+
+        <p>
+            Aku nggak mengagumimu karena kamu harus menjadi seseorang
+            yang sempurna.
+        </p>
+
+        <div class="quote">
+            “Aku justru mengagumimu karena kamu tetap menjadi dirimu sendiri.”
+        </div>
+
+        <p>
+            Dengan semua kelebihanmu, kekuranganmu, keras kepalamu,
+            caramu tertawa, caramu marah, bahkan hal-hal kecil
+            yang mungkin nggak pernah kamu sadari.
+        </p>
+
+        <button class="next">Lanjut →</button>
+
+    </div>
+</section>
+
+
+<!-- ================= 03 ================= -->
+
+<section class="scene">
+    <div class="content">
+
+        <div class="small">Hal-hal kecil</div>
+
+        <h2>Yang mungkin nggak pernah kamu sadari.</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <div class="icon">😊</div>
+                <strong>Senyummu</strong>
+                <small>
+                    Entah kenapa senyummu selalu punya
+                    cara sendiri untuk membuat suasana terasa lebih baik.
+                </small>
+            </div>
+
+            <div class="card">
+                <div class="icon">✨</div>
+                <strong>Caramu</strong>
+                <small>
+                    Ada sesuatu dari caramu melakukan hal-hal sederhana
+                    yang selalu berhasil membuatku memperhatikanmu.
+                </small>
+            </div>
+
+            <div class="card">
+                <div class="icon">🫶</div>
+                <strong>Perhatianmu</strong>
+                <small>
+                    Hal kecil yang menurutmu biasa,
+                    kadang justru menjadi hal yang paling aku ingat.
+                </small>
+            </div>
+
+        </div>
+
+        <button class="next">Masih ada lagi →</button>
+
+    </div>
+</section>
+
+
+<!-- ================= 04 ================= -->
+
+<section class="scene">
+    <div class="content">
+
+        <div class="small">Aku melihat sesuatu</div>
+
+        <h2>Di balik senyummu.</h2>
+
+        <p>
+            Aku tahu kamu nggak selalu baik-baik saja.
+            Ada hari ketika kamu capek,
+            ada saat ketika kamu ingin menyerah,
+            dan ada banyak hal yang mungkin kamu simpan sendiri.
+        </p>
+
+        <div class="quote">
+            Tapi justru di situlah aku semakin kagum kepadamu.
+        </div>
+
+        <p>
+            Karena meskipun nggak selalu mudah,
+            kamu tetap mencoba.
+            Kamu tetap berjalan.
+            Dan kamu tetap menjadi kamu.
+        </p>
+
+        <button class="next">Lanjut →</button>
+
+    </div>
+</section>
+
+
+<!-- ================= 05 ================= -->
+
+<section class="scene">
+    <div class="content">
+
+        <div class="small">Yang membuatku kagum</div>
+
+        <h2>Adalah caramu bertahan.</h2>
+
+        <div class="reasons">
+
+            <div class="reason">
+                <span>01</span>
+                Kamu tetap kuat meskipun kadang kamu sendiri merasa lelah.
+            </div>
+
+            <div class="reason">
+                <span>02</span>
+                Kamu tetap berusaha meskipun hasilnya nggak selalu sesuai harapan.
+            </div>
+
+            <div class="reason">
+                <span>03</span>
+                Kamu tetap peduli meskipun mungkin pernah kecewa.
+            </div>
+
+            <div class="reason">
+                <span>04</span>
+                Kamu tetap punya cara untuk membuat orang lain tersenyum.
+            </div>
+
+        </div>
+
+        <button class="next">Lanjut →</button>
+
+    </div>
+</section>
+
+
+<!-- ================= 06 ================= -->
+
+<section class="scene">
+    <div class="content">
+
+        <div class="small">Kalau kamu bertanya</div>
+
+        <h2>“Apa sih yang spesial dari aku?”</h2>
+
+        <p>
+            Mungkin aku akan diam sebentar.
+            Bukan karena aku nggak punya jawaban.
+        </p>
+
+        <div class="quote">
+            Tapi karena jawabannya terlalu banyak
+            untuk dijelaskan hanya dengan beberapa kata.
+        </div>
+
+        <p>
+            Ada begitu banyak hal tentang kamu
+            yang aku suka,
+            yang aku kagumi,
+            dan yang membuatku bersyukur pernah mengenalmu.
+        </p>
+
+        <button class="next">Lanjut →</button>
+
+    </div>
+</section>
+
+
+<!-- ================= 07 ================= -->
+
+<section class="scene">
+    <div class="content">
+
+        <div class="small">Bukan tentang kesempurnaan</div>
+
+        <h2>Aku nggak mencari seseorang yang sempurna.</h2>
+
+        <p>
+            Karena menurutku,
+            manusia memang nggak diciptakan untuk menjadi sempurna.
+        </p>
+
+        <div class="cards">
+
+            <div class="card">
+                <div class="icon">🌙</div>
+                <strong>Saat kamu lelah</strong>
+                <small>
+                    Aku tetap melihat seseorang yang luar biasa.
+                </small>
+            </div>
+
+            <div class="card">
+                <div class="icon">🌧️</div>
+                <strong>Saat kamu sedih</strong>
+                <small>
+                    Kamu tetap seseorang yang ingin aku lihat tersenyum lagi.
+                </small>
+            </div>
+
+            <div class="card">
+                <div class="icon">☀️</div>
+                <strong>Saat kamu bahagia</strong>
+                <small>
+                    Entah kenapa kebahagiaanmu ikut membuatku bahagia.
+                </small>
+            </div>
+
+        </div>
+
+        <button class="next">Lanjut →</button>
+
+    </div>
+</section>
+
+
+<!-- ================= 08 ================= -->
+
+<section class="scene">
+    <div class="content">
+
+        <div class="small">Kalau suatu hari</div>
+
+        <h2>Kamu mulai meragukan dirimu sendiri...</h2>
+
+        <p>
+            Aku ingin kamu mengingat satu hal.
+        </p>
+
+        <div class="quote">
+            Kamu jauh lebih berharga daripada yang kamu pikirkan.
+        </div>
+
+        <p>
+            Mungkin kamu nggak selalu bisa melihat
+            apa yang aku lihat dari dirimu.
+            Tapi percayalah,
+            ada banyak hal indah dalam dirimu
+            yang mungkin selama ini kamu abaikan.
+        </p>
+
+        <button class="next">Lanjut →</button>
+
+    </div>
+</section>
+
+
+<!-- ================= 09 ================= -->
+
+<section class="scene">
+    <div class="content">
+
+        <div class="photo">
+            <div></div>
+        </div>
+
+        <div class="small">Dan akhirnya aku mengerti</div>
+
+        <h2>Kenapa aku selalu mengagumimu.</h2>
+
+        <p>
+            Bukan karena satu hal.
+            Bukan karena satu alasan.
+            Bukan juga karena kamu harus menjadi seseorang
+            yang berbeda.
+        </p>
+
+        <p style="margin-top:20px">
+            <span class="highlight">
+                Aku mengagumimu karena keseluruhan dirimu.
+            </span>
+        </p>
+
+        <button class="next">Satu hal terakhir →</button>
+
+    </div>
+</section>
+
+
+<!-- ================= 10 ================= -->
+
+<section class="scene final">
+    <div class="content">
+
+        <div class="small">Untuk kamu</div>
+
+        <h1>Terima kasih.</h1>
+
+        <p>
+            Terima kasih karena sudah menjadi seseorang
+            yang begitu berarti buatku.
+        </p>
+
+        <p style="margin-top:22px">
+            Kalau suatu hari kamu bertanya lagi,
+            <br>
+            <span class="highlight">
+                “Kenapa kamu sangat mengagumiku?”
+            </span>
+        </p>
+
+        <div class="quote">
+            Jawabanku akan tetap sama...
+            <br><br>
+            Karena kamu adalah kamu.
+            Dan entah kenapa,
+            itu sudah lebih dari cukup untuk membuatku kagum.
+        </div>
+
+        <div class="signature">
+            — Dari aku, untuk kamu ❤️
+        </div>
+
+    </div>
+</section>
+
+</div>
+
+<div class="navigation" id="navigation"></div>
+
+
+<script>
+
+/* ================= SCENE SYSTEM ================= */
+
+const scenes = document.querySelectorAll('.scene');
+const progress = document.getElementById('progress');
+const navigation = document.getElementById('navigation');
+
+let current = 0;
+
+
+/* DOTS */
+
+scenes.forEach((_,i)=>{
+
+    const dot = document.createElement('div');
+
+    dot.className = 'dot';
+
+    if(i === 0){
+        dot.classList.add('active');
+    }
+
+    navigation.appendChild(dot);
+
+});
+
+
+const dots = document.querySelectorAll('.dot');
+
+
+function showScene(index){
+
+    if(index < 0 || index >= scenes.length) return;
+
+    scenes[current].classList.remove('active');
+    dots[current].classList.remove('active');
+
+    current = index;
+
+    scenes[current].classList.add('active');
+    dots[current].classList.add('active');
+
+    progress.style.width =
+        ((current + 1) / scenes.length * 100) + '%';
+}
+
+
+/* BUTTON NEXT */
+
+document.querySelectorAll('.next').forEach(button => {
+
+    button.addEventListener('click',()=>{
+
+        showScene(current + 1);
+
+    });
+
+});
+
+
+/* SWIPE MOBILE */
+
+let touchStartX = 0;
+
+document.addEventListener('touchstart',(e)=>{
+    touchStartX = e.changedTouches[0].screenX;
+});
+
+document.addEventListener('touchend',(e)=>{
+
+    const touchEndX = e.changedTouches[0].screenX;
+    const difference = touchEndX - touchStartX;
+
+    if(Math.abs(difference) > 60){
+
+        if(difference < 0){
+            showScene(current + 1);
+        }else{
+            showScene(current - 1);
+        }
+
+    }
+
+});
+
+
+/* KEYBOARD */
+
+document.addEventListener('keydown',(e)=>{
+
+    if(e.key === 'ArrowRight'){
+        showScene(current + 1);
+    }
+
+    if(e.key === 'ArrowLeft'){
+        showScene(current - 1);
+    }
+
+});
+
+
+/* ================= MUSIC ================= */
+
+const music = document.getElementById('music');
+const musicBtn = document.getElementById('musicBtn');
+
+let playing = false;
+
+musicBtn.addEventListener('click',()=>{
+
+    if(!playing){
+
+        music.play().catch(()=>{});
+
+        musicBtn.textContent = '♫';
+        playing = true;
+
+    }else{
+
+        music.pause();
+
+        musicBtn.textContent = '♪';
+        playing = false;
+
+    }
+
+});
+
+
+/* ================= STARS ================= */
+
+const canvas = document.getElementById('stars');
+const ctx = canvas.getContext('2d');
+
+let stars = [];
+
+function resize(){
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+}
+
+resize();
+
+window.addEventListener('resize',resize);
+
+
+for(let i=0;i<140;i++){
+
+    stars.push({
+
+        x:Math.random()*window.innerWidth,
+        y:Math.random()*window.innerHeight,
+        size:Math.random()*1.7,
+        speed:Math.random()*.25 + .05,
+        opacity:Math.random()
+
+    });
+
+}
+
+
+function animateStars(){
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    stars.forEach(star=>{
+
+        star.y += star.speed;
+
+        if(star.y > canvas.height){
+            star.y = 0;
+            star.x = Math.random()*canvas.width;
+        }
+
+        ctx.beginPath();
+
+        ctx.arc(
+            star.x,
+            star.y,
+            star.size,
+            0,
+            Math.PI*2
+        );
+
+        ctx.fillStyle =
+            `rgba(255,255,255,${star.opacity})`;
+
+        ctx.fill();
+
+    });
+
+    requestAnimationFrame(animateStars);
+
+}
+
+animateStars();
+
+</script>
+
+</body>
+</html>
